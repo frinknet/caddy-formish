@@ -1,0 +1,20 @@
+{
+	admin off
+}
+
+:80 {
+	root * /srv/www
+	encode gzip
+
+	handle /contact.formish {
+		formish formish
+	}
+
+	handle /page.md {
+		formish markdown
+	}
+
+	handle {
+		file_server
+	}
+}

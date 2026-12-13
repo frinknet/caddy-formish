@@ -1,0 +1,8 @@
+!#fs-radio POST /submit
+
+--(Choice)
+#list: Choice
+( ) a:A
+( ) b:B
+
+!/#

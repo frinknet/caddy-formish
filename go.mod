@@ -1,10 +1,10 @@
 module github.com/frinknet/caddy-formish
 
-go 1.26.0
+go 1.27
 
 require (
 	github.com/caddyserver/caddy/v2 v2.11.9
-	github.com/frinknet/goldmark-formish v1.0.1
+	github.com/frinknet/goldmark-formish v1.0.3
 	github.com/yuin/goldmark v1.8.7
 )
 

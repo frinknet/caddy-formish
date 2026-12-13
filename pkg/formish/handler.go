@@ -1,7 +1,6 @@
 package formish
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"os"
@@ -114,14 +113,4 @@ func (h *Handler) filename(r *http.Request) string {
 		root = repl.ReplaceAll(root, "")
 	}
 	return caddyhttp.SanitizedPathJoin(root, r.URL.Path)
-}
-
-// RenderStandalone renders one source document as a standalone HTML document.
-func RenderStandalone(ctx context.Context, source string) (string, error) {
-	_ = ctx
-	out, err := RenderMarkdown(source)
-	if err != nil {
-		return "", err
-	}
-	return "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body>" + out + "</body></html>\n", nil
 }

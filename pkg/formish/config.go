@@ -48,11 +48,6 @@ func IsMarkdownPath(p string) bool {
 	return false
 }
 
-// IsFormishMarkdownPath reports whether p is a formish or markdown source.
-func IsFormishMarkdownPath(p string) bool {
-	return IsFormishPath(p) || IsMarkdownPath(p)
-}
-
 // SupportedType reports whether t is auto, formish, or markdown.
 func SupportedType(t string) bool {
 	switch NormalizeType(t) {
@@ -65,15 +60,4 @@ func SupportedType(t string) bool {
 // NormalizeType lowercases and trims a content type.
 func NormalizeType(t string) string {
 	return strings.ToLower(strings.TrimSpace(t))
-}
-
-// DetectType picks a content type from the file path.
-func DetectType(filePath string) string {
-	switch strings.ToLower(path.Ext(filePath)) {
-	case ".formish":
-		return TypeFormish
-	case ".md", ".markdown":
-		return TypeMarkdown
-	}
-	return TypeFormish
 }

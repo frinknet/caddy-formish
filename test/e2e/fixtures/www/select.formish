@@ -1,0 +1,10 @@
+!#sel-basic POST /submit
+
+#country: Country
+- us:USA
+- gb:UK
+- ca:Canada
+
+([ Go ])#btn:submit
+
+!/#

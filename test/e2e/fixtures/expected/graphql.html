@@ -1,0 +1,13 @@
+!#formid.class GRAPHQL /v1/graphql
+
+```graphql
+mutation InsertItem($title: String!) {
+  insert_items_one(object: { title: $title }) { id }
+}
+```
+
+#token=eyJhbGciOi...
+#title: Title
+([ Save ])#btn:submit
+
+!/#

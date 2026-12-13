@@ -207,11 +207,160 @@ check_file "formish source exact bytes" "contact.html"
 # ── Test 3: markdown with formish blocks ──────────────────────────────────
 echo ""
 echo "=== Test 3: markdown with formish ==="
-request "$PORT" /index.md
+request "$PORT" /page.md
 check_eq "markdown status" "200" "$STATUS"
-body_has "markdown body has heading" "caddy-formish demo"
+body_has "markdown body has heading" "Contact page"
 body_has "markdown body has form" "contact"
-check_file "markdown exact bytes" "index.html"
+check_file "markdown exact bytes" "page.html"
+
+# ── Test 4: text input ──────────────────────────────────────────────────────
+echo ""
+echo "=== Test 4: text input ==="
+request "$PORT" /textinput.formish
+check_eq "text input status" "200" "$STATUS"
+check_file "text input exact bytes" "textinput.html"
+
+# ── Test 5: text input placeholder ──────────────────────────────────────────
+echo ""
+echo "=== Test 5: text input placeholder ==="
+request "$PORT" /textinput-ph.formish
+check_eq "placeholder status" "200" "$STATUS"
+check_file "placeholder exact bytes" "textinput-ph.html"
+
+# ── Test 6: text input required ─────────────────────────────────────────────
+echo ""
+echo "=== Test 6: text input required ==="
+request "$PORT" /textinput-req.formish
+check_eq "required status" "200" "$STATUS"
+check_file "required exact bytes" "textinput-req.html"
+
+# ── Test 7: hidden field ────────────────────────────────────────────────────
+echo ""
+echo "=== Test 7: hidden field ==="
+request "$PORT" /hidden.formish
+check_eq "hidden status" "200" "$STATUS"
+check_file "hidden exact bytes" "hidden.html"
+
+# ── Test 8: textarea ────────────────────────────────────────────────────────
+echo ""
+echo "=== Test 8: textarea ==="
+request "$PORT" /textarea.formish
+check_eq "textarea status" "200" "$STATUS"
+check_file "textarea exact bytes" "textarea.html"
+
+# ── Test 9: radio group ─────────────────────────────────────────────────────
+echo ""
+echo "=== Test 9: radio group ==="
+request "$PORT" /radio.formish
+check_eq "radio status" "200" "$STATUS"
+check_file "radio exact bytes" "radio.html"
+
+# ── Test 10: checkbox ───────────────────────────────────────────────────────
+echo ""
+echo "=== Test 10: checkbox ==="
+request "$PORT" /checkbox.formish
+check_eq "checkbox status" "200" "$STATUS"
+check_file "checkbox exact bytes" "checkbox.html"
+
+# ── Test 11: select ─────────────────────────────────────────────────────────
+echo ""
+echo "=== Test 11: select ==="
+request "$PORT" /select.formish
+check_eq "select status" "200" "$STATUS"
+check_file "select exact bytes" "select.html"
+
+# ── Test 12: button ─────────────────────────────────────────────────────────
+echo ""
+echo "=== Test 12: button ==="
+request "$PORT" /button.formish
+check_eq "button status" "200" "$STATUS"
+check_file "button exact bytes" "button.html"
+
+# ── Test 13: fieldset ───────────────────────────────────────────────────────
+echo ""
+echo "=== Test 13: fieldset ==="
+request "$PORT" /fieldset.formish
+check_eq "fieldset status" "200" "$STATUS"
+check_file "fieldset exact bytes" "fieldset.html"
+
+# ── Test 14: fieldset radio ─────────────────────────────────────────────────
+echo ""
+echo "=== Test 14: fieldset radio ==="
+request "$PORT" /fieldset-radio.formish
+check_eq "fieldset radio status" "200" "$STATUS"
+check_file "fieldset radio exact bytes" "fieldset-radio.html"
+
+# ── Test 15: navigation buttons ─────────────────────────────────────────────
+echo ""
+echo "=== Test 15: navigation buttons ==="
+request "$PORT" /nav.formish
+check_eq "nav status" "200" "$STATUS"
+check_file "nav exact bytes" "nav.html"
+
+# ── Test 16: POST multi-class form ──────────────────────────────────────────
+echo ""
+echo "=== Test 16: POST multi-class form ==="
+request "$PORT" /post.formish
+check_eq "post status" "200" "$STATUS"
+check_file "post exact bytes" "post.html"
+
+# ── Test 17: PUT method ─────────────────────────────────────────────────────
+echo ""
+echo "=== Test 17: PUT method ==="
+request "$PORT" /put.formish
+check_eq "put status" "200" "$STATUS"
+check_file "put exact bytes" "put.html"
+
+# ── Test 18: search placeholder ─────────────────────────────────────────────
+echo ""
+echo "=== Test 18: search placeholder ==="
+request "$PORT" /search.formish
+check_eq "search status" "200" "$STATUS"
+check_file "search exact bytes" "search.html"
+
+# ── Test 19: full syntax spec ───────────────────────────────────────────────
+echo ""
+echo "=== Test 19: full syntax spec ==="
+request "$PORT" /spec.formish
+check_eq "spec status" "200" "$STATUS"
+check_file "spec exact bytes" "spec.html"
+
+# ── Test 20: GRAPHQL method ─────────────────────────────────────────────────
+echo ""
+echo "=== Test 20: GRAPHQL method ==="
+request "$PORT" /graphql.formish
+check_eq "graphql status" "200" "$STATUS"
+check_file "graphql exact bytes" "graphql.html"
+
+# ── Test 21: SCRIPT method ──────────────────────────────────────────────────
+echo ""
+echo "=== Test 21: SCRIPT method ==="
+request "$PORT" /script.formish
+check_eq "script status" "200" "$STATUS"
+check_file "script exact bytes" "script.html"
+
+# ── Test 22: placeholder mode ───────────────────────────────────────────────
+echo ""
+echo "=== Test 22: placeholder mode ==="
+request "$PORT" /placeholder.formish
+check_eq "placeholder mode status" "200" "$STATUS"
+check_file "placeholder mode exact bytes" "placeholder.html"
+
+# ── Test 23: newsletter (radio + checkbox) ──────────────────────────────────
+echo ""
+echo "=== Test 23: newsletter ==="
+request "$PORT" /newsletter.formish
+check_eq "newsletter status" "200" "$STATUS"
+check_file "newsletter exact bytes" "newsletter.html"
+
+# ── Test 24: markdown mixed with multiple blocks ────────────────────────────
+echo ""
+echo "=== Test 24: markdown mixed ==="
+request "$PORT" /multi.md
+check_eq "mixed markdown status" "200" "$STATUS"
+body_has "mixed markdown body has heading" "Intro"
+body_has "mixed markdown body has form" "contact"
+check_file "mixed markdown exact bytes" "multi.html"
 
 echo ""
 echo "=============================================="

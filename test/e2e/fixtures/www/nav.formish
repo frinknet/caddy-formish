@@ -1,0 +1,9 @@
+!#nav-form GET /nav
+
+#page: Page
+( -> )
+( <- )
+([ Prev ])#prev:prev
+([ Next ])#next:next
+
+!/#

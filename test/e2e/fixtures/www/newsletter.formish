@@ -1,0 +1,11 @@
+!#newsletter POST /subscribe
+
+#list: Mailing List
+( ) weekly:Weekly
+(X) daily:Daily
+( ) monthly:Monthly
+
+#agree*: Terms
+[ ] yes:I agree to the terms
+
+!/#

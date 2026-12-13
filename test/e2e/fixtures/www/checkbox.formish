@@ -1,0 +1,7 @@
+!#cb-basic POST /submit
+
+--(Terms)
+#agree: Terms
+[ ] yes:I agree to the terms
+
+!/#

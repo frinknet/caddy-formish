@@ -1,0 +1,7 @@
+!#hd-basic POST /submit
+
+#token=abc123
+
+([ Go ])#btn:submit
+
+!/#
